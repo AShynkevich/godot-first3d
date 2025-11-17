@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://dah32thm45q0a"]
+
+[ext_resource type="Script" uid="uid://bstlbdkuotllw" path="res://mob_spawner_3d.gd" id="1_xxyml"]
+[ext_resource type="PackedScene" uid="uid://bu6agkvyvysl" path="res://mob/mob.tscn" id="2_u3eo0"]
+[ext_resource type="PackedScene" uid="uid://b50ih56m7p6c8" path="res://mob/spawner/spawner_model.tscn" id="3_xxyml"]
+
+[node name="MobSpawner3D" type="Node3D"]
+script = ExtResource("1_xxyml")
+mob_to_spawn = ExtResource("2_u3eo0")
+
+[node name="spawner_model" parent="." instance=ExtResource("3_xxyml")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Marker3D" type="Marker3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Timer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
